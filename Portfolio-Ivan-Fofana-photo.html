@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#11172F" />
+  <meta name="description" content="Portfolio officiel d'Ivan Fofana - Développeur web, mobile, monteur vidéo, motion designer et spécialiste IA à Kankan, Guinée." />
+  <title>Ivan Fofana — Portfolio</title>
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES & DESIGN SYSTEM (100% HORS LIGNE, FLUIDE TOUS ÉCRANS)
+       ========================================================================== */
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --border-color: #E2E8F0;
+      --border-hover: #CBD5E1;
+
+      --navy-deep: #11172F;
+      --blue-primary: #2563EB;
+      --blue-hover: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --indigo-accent: #4F46E5;
+
+      --text-main: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --status-done-bg: #ECFDF5;
+      --status-done-text: #047857;
+      --status-done-border: #A7F3D0;
+
+      --status-dev-bg: #EFF6FF;
+      --status-dev-text: #1D4ED8;
+      --status-dev-border: #BFDBFE;
+
+      --whatsapp-bg: #16A34A;
+      --whatsapp-hover: #15803D;
+
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 24px -4px rgba(17, 23, 47, 0.16);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+
+      --avatar-size: clamp(112px, 24vw, 152px);
+      --container-max: 1120px;
+      --gutter: clamp(14px, 3.5vw, 28px);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ==========================================================================
+       3. TOP COLORED HERO BANNER & AVATAR OVERLAP
+       ========================================================================== */
+    .hero-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .top-banner {
+      position: relative;
+      width: 100%;
+      min-height: clamp(190px, 32vw, 250px);
+      background: linear-gradient(135deg, #11172F 0%, #1E3A8A 52%, #2563EB 100%);
+      padding: clamp(14px, 3vw, 24px) var(--gutter) calc(var(--avatar-size) * 0.62 + 16px) var(--gutter);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Motifs géométriques subtils dans la bande de couleur */
+    .top-banner::before,
+    .top-banner::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .top-banner::before {
+      width: clamp(220px, 40vw, 420px);
+      height: clamp(220px, 40vw, 420px);
+      top: -140px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+    }
+
+    .top-banner::after {
+      width: clamp(180px, 34vw, 340px);
+      height: clamp(180px, 34vw, 340px);
+      bottom: -130px;
+      left: -60px;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.18) 0%, rgba(96, 165, 250, 0) 70%);
+    }
+
+    .banner-topbar {
+      width: 100%;
+      max-width: var(--container-max);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+      margin-bottom: clamp(16px, 3vw, 26px);
+      gap: 8px;
+    }
+
+    .status-pill-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: clamp(0.72rem, 2.2vw, 0.82rem);
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      max-width: 100%;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #34D399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    /* Anneau qui pulse : signale que Ivan est disponible */
+    .status-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background-color: #34D399;
+      animation: dot-pulse 1.8s ease-out infinite;
+    }
+
+    @keyframes dot-pulse {
+      0% { transform: scale(1); opacity: 0.7; }
+      80%, 100% { transform: scale(3.2); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .status-dot::after { animation: none; opacity: 0; }
+    }
+
+    /* Sélecteur de langue avec détection automatique */
+    .lang-switcher {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(17, 23, 47, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: var(--radius-full);
+      padding: 4px 10px;
+      color: #FFFFFF;
+      transition: var(--transition);
+      max-width: 100%;
+    }
+
+    .lang-switcher:hover {
+      background: rgba(17, 23, 47, 0.8);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .lang-switcher svg {
+      width: 15px;
+      height: 15px;
+      color: #93C5FD;
+      flex-shrink: 0;
+    }
+
+    .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: none;
+      color: #FFFFFF;
+      font-size: clamp(0.74rem, 2.2vw, 0.82rem);
+      font-weight: 600;
+      padding: 4px 18px 4px 6px;
+      cursor: pointer;
+      outline: none;
+      max-width: 150px;
+      text-overflow: ellipsis;
+    }
+
+    [dir="rtl"] .lang-select {
+      padding: 4px 6px 4px 18px;
+    }
+
+    .lang-select option {
+      background-color: #11172F;
+      color: #FFFFFF;
+    }
+
+    .lang-chevron {
+      position: absolute;
+      right: 10px;
+      pointer-events: none;
+      width: 12px;
+      height: 12px;
+      color: #CBD5E1;
+    }
+
+    [dir="rtl"] .lang-chevron {
+      right: auto;
+      left: 10px;
+    }
+
+    .banner-tagline-box {
+      z-index: 2;
+      max-width: 720px;
+      padding: 0 6px;
+    }
+
+    .banner-eyebrow {
+      display: inline-block;
+      font-size: clamp(0.68rem, 2vw, 0.78rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #93C5FD;
+      margin-bottom: 6px;
+    }
+
+    .banner-text {
+      color: #FFFFFF;
+      font-size: clamp(1rem, 3.6vw, 1.45rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.38;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Photo de profil circulaire fluide chevauchant la bordure inférieure de la bannière */
+    .avatar-container {
+      position: relative;
+      width: var(--avatar-size);
+      height: var(--avatar-size);
+      margin: calc(var(--avatar-size) * -0.5) auto 16px auto;
+      z-index: 10;
+    }
+
+    .avatar-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #EFF6FF, #DBEAFE);
+      border: clamp(4px, 1vw, 6px) solid var(--bg-surface);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+    }
+
+    /* ==========================================================================
+       4. MAIN CONTAINER & PROFILE HEADER (100% FLUIDE)
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--gutter) clamp(40px, 6vw, 64px) var(--gutter);
+    }
+
+    .profile-header {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto clamp(32px, 5vw, 48px) auto;
+    }
+
+    .profile-name {
+      font-size: clamp(1.55rem, 5.2vw, 2.35rem);
+      font-weight: 800;
+      color: var(--navy-deep);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 6px;
+      word-wrap: break-word;
+    }
+
+    .profile-role {
+      font-size: clamp(0.95rem, 3.2vw, 1.18rem);
+      font-weight: 600;
+      color: var(--blue-primary);
+      margin-bottom: 12px;
+    }
+
+    .location-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: clamp(0.8rem, 2.4vw, 0.9rem);
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+
+    .location-badge svg {
+      width: 15px;
+      height: 15px;
+      color: var(--blue-primary);
+      flex-shrink: 0;
+    }
+
+    .bio-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: clamp(16px, 3.5vw, 24px);
+      box-shadow: var(--shadow-sm);
+      text-align: start;
+      position: relative;
+    }
+
+    .bio-text {
+      color: var(--text-secondary);
+      font-size: clamp(0.9rem, 2.6vw, 1.02rem);
+      line-height: 1.68;
+    }
+
+    .quick-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: clamp(0.86rem, 2.5vw, 0.95rem);
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      min-height: 46px;
+      flex: 1 1 auto;
+      max-width: 240px;
+    }
+
+    @media (max-width: 380px) {
+      .btn-primary,
+      .btn-secondary {
+        max-width: 100%;
+        width: 100%;
+      }
+    }
+
+    .btn-primary {
+      background-color: var(--navy-deep);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: #1E293B;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue-primary);
+      color: var(--blue-primary);
+      background-color: var(--blue-soft);
+    }
+
+    .btn-primary svg,
+    .btn-secondary svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       5. SECTION HEADERS
+       ========================================================================== */
+    .section-block {
+      margin-bottom: clamp(34px, 5vw, 52px);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--blue-soft);
+      color: var(--blue-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-icon-box svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .section-title {
+      font-size: clamp(1.15rem, 3.6vw, 1.4rem);
+      font-weight: 700;
+      color: var(--navy-deep);
+      letter-spacing: -0.015em;
+    }
+
+    .section-subtitle {
+      font-size: clamp(0.84rem, 2.4vw, 0.94rem);
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       6. SERVICES GRID (AUTO-FIT FLUIDE TOUTES TAILLES)
+       ========================================================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: clamp(12px, 2.5vw, 18px);
+    }
+
+    .service-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: clamp(16px, 3vw, 20px);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: var(--transition);
+      min-width: 0;
+    }
+
+    .service-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .service-card.featured-ai {
+      background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%);
+      border-color: #BFDBFE;
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: var(--bg-subtle);
+      color: var(--navy-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .service-card:hover .service-icon {
+      background-color: var(--blue-primary);
+      color: #FFFFFF;
+    }
+
+    .service-card.featured-ai .service-icon {
+      background-color: var(--blue-primary);
+      color: #FFFFFF;
+    }
+
+    .service-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .service-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .service-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .service-title {
+      font-size: clamp(0.94rem, 2.6vw, 1.04rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .ai-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background-color: var(--blue-primary);
+      color: #FFFFFF;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+    }
+
+    .service-desc {
+      font-size: clamp(0.83rem, 2.3vw, 0.9rem);
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       7. PROJECTS SECTION (FILTER BAR + FLUID CARDS)
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      background-color: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      gap: 4px;
+      max-width: 100%;
+    }
+
+    @media (min-width: 520px) {
+      .filter-bar {
+        border-radius: var(--radius-full);
+      }
+    }
+
+    .filter-btn {
+      font-size: clamp(0.76rem, 2.2vw, 0.84rem);
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+      transition: var(--transition);
+      flex: 1 1 auto;
+      text-align: center;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-main);
+    }
+
+    .filter-btn.active {
+      background-color: var(--bg-surface);
+      color: var(--blue-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+      gap: clamp(14px, 2.5vw, 20px);
+    }
+
+    .project-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: clamp(18px, 3vw, 24px);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--border-color);
+      transition: var(--transition);
+    }
+
+    .project-card[data-status="completed"]::before {
+      background: linear-gradient(90deg, #10B981, #059669);
+    }
+
+    .project-card[data-status="in-progress"]::before {
+      background: linear-gradient(90deg, #3B82F6, #6366F1);
+    }
+
+    .project-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .project-card.hidden-card {
+      display: none;
+    }
+
+    .project-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .project-cat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background-color: var(--bg-subtle);
+      color: var(--navy-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .project-cat-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: var(--radius-full);
+      border: 1px solid transparent;
+    }
+
+    .status-badge.completed {
+      background-color: var(--status-done-bg);
+      color: var(--status-done-text);
+      border-color: var(--status-done-border);
+    }
+
+    .status-badge.in-progress {
+      background-color: var(--status-dev-bg);
+      color: var(--status-dev-text);
+      border-color: var(--status-dev-border);
+    }
+
+    .status-badge svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .project-title {
+      font-size: clamp(1.02rem, 2.8vw, 1.15rem);
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .project-desc {
+      font-size: clamp(0.85rem, 2.4vw, 0.92rem);
+      color: var(--text-secondary);
+      line-height: 1.56;
+      margin-bottom: 16px;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--bg-subtle);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      gap: 8px;
+    }
+
+    .project-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       8. CONTACT SECTION (FLUIDE SUR TOUS ÉCRANS)
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: clamp(12px, 2.5vw, 18px);
+    }
+
+    .contact-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: clamp(16px, 3vw, 20px);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: var(--transition);
+      min-width: 0;
+    }
+
+    .contact-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-icon.whatsapp {
+      background-color: #DCFCE7;
+      color: #15803D;
+    }
+
+    .contact-icon.email {
+      background-color: var(--blue-soft);
+      color: var(--blue-primary);
+    }
+
+    .contact-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .contact-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .contact-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .contact-value {
+      font-size: clamp(0.86rem, 2.4vw, 0.96rem);
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: break-all;
+      direction: ltr;
+      text-align: start;
+    }
+
+    [dir="rtl"] .contact-value {
+      text-align: right;
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .action-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: clamp(0.8rem, 2.3vw, 0.88rem);
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      min-height: 42px;
+      min-width: 0;
+    }
+
+    .action-btn span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .action-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .action-btn.whatsapp-btn {
+      background-color: var(--whatsapp-bg);
+      color: #FFFFFF;
+    }
+
+    .action-btn.whatsapp-btn:hover {
+      background-color: var(--whatsapp-hover);
+    }
+
+    .action-btn.mail-btn {
+      background-color: var(--blue-primary);
+      color: #FFFFFF;
+    }
+
+    .action-btn.mail-btn:hover {
+      background-color: var(--blue-hover);
+    }
+
+    .copy-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .copy-btn:hover {
+      background-color: var(--border-color);
+      color: var(--text-main);
+    }
+
+    .copy-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* ==========================================================================
+       9. FOOTER & TOAST NOTIFICATION
+       ========================================================================== */
+    .footer {
+      border-top: 1px solid var(--border-color);
+      padding: 24px var(--gutter) 32px var(--gutter);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-brand {
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background-color: var(--navy-deep);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      max-width: calc(100vw - 24px);
+    }
+
+    .toast span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast svg {
+      width: 17px;
+      height: 17px;
+      color: #34D399;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       BANDE DE COULEUR SUPÉRIEURE & PHOTO DE PROFIL CIRCULAIRE
+       ======================================================================== -->
+  <header class="hero-wrapper">
+    <div class="top-banner">
+      <div class="banner-topbar">
+        <div class="status-pill-top">
+          <span class="status-dot"></span>
+          <span data-i18n="availableBadge">Disponible pour projets</span>
+        </div>
+
+        <!-- Sélecteur de langue avec détection automatique universelle -->
+        <div class="lang-switcher" title="Language / Langue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <select id="languageSelect" class="lang-select" aria-label="Choisir la langue">
+            <option value="auto" id="autoLangOption">Auto</option>
+            <option value="fr">Français (FR)</option>
+            <option value="en">English (EN)</option>
+            <option value="es">Español (ES)</option>
+            <option value="pt">Português (PT)</option>
+            <option value="ar">العربية (AR)</option>
+            <option value="de">Deutsch (DE)</option>
+            <option value="it">Italiano (IT)</option>
+            <option value="ru">Русский (RU)</option>
+            <option value="zh">中文 (ZH)</option>
+            <option value="ja">日本語 (JA)</option>
+            <option value="ko">한국어 (KO)</option>
+            <option value="hi">हिन्दी (HI)</option>
+            <option value="tr">Türkçe (TR)</option>
+            <option value="nl">Nederlands (NL)</option>
+            <option value="pl">Polski (PL)</option>
+            <option value="sw">Kiswahili (SW)</option>
+            <option value="ha">Hausa (HA)</option>
+            <option value="wo">Wolof (WO)</option>
+            <option value="ff">Fulfulde / Pulaar (FF)</option>
+            <option value="bm">Bamanankan / Maninka (BM)</option>
+          </select>
+          <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <div class="banner-tagline-box">
+        <span class="banner-eyebrow" data-i18n="bannerEyebrow">Portfolio Professionnel</span>
+        <p class="banner-text" data-i18n="bannerTagline">Solutions Digitales, Création Visuelle & Intelligence Artificielle</p>
+      </div>
+    </div>
+
+    <!-- Photo de profil fixe et non modifiable -->
+    <div class="avatar-container">
+      <div class="avatar-circle" id="avatarCircle">
+        <img id="avatarImage" src="data:image/jpeg;base64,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" alt="Ivan Fofana" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       CONTENU PRINCIPAL
+       ======================================================================== -->
+  <main class="container">
+
+    <!-- IDENTITÉ & PRÉSENTATION -->
+    <section class="profile-header" aria-labelledby="profileName">
+      <h1 class="profile-name" id="profileName">Ivan Fofana</h1>
+      <p class="profile-role" data-i18n="roleTitle">Développeur web et monteur vidéo</p>
+
+      <div class="location-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span data-i18n="location">Kankan, Guinée</span>
+      </div>
+
+      <div class="bio-card">
+        <p class="bio-text" data-i18n="presentation">
+          Je crée des sites web, des applications mobiles et des vidéos en motion design. Chaque projet est pensé pour vos clients, du premier croquis à la mise en ligne. Je maîtrise aussi très bien l’intelligence artificielle.
+        </p>
+      </div>
+
+      <div class="quick-cta-row">
+        <a href="#contact" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span data-i18n="ctaContact">Me contacter</span>
+        </a>
+        <a href="#projets" class="btn-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span data-i18n="ctaProjects">Voir mes projets</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION SERVICES (ICÔNES VECTORIELLES ÉPURÉES)
+         ====================================================================== -->
+    <section class="section-block" id="services" aria-labelledby="servicesTitle">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <h2 class="section-title" id="servicesTitle" data-i18n="servicesHeading">Services</h2>
+        </div>
+        <p class="section-subtitle" data-i18n="servicesSub">Des compétences complètes pour concevoir, développer et valoriser vos projets.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- 1. Création de sites web -->
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <div class="service-info">
+            <div class="service-title-row">
+              <h3 class="service-title" data-i18n="srvWebTitle">Création de sites web</h3>
+            </div>
+            <p class="service-desc" data-i18n="srvWebDesc">Sites vitrines, plateformes sur mesure et interfaces rapides adaptées aux mobiles.</p>
+          </div>
+        </article>
+
+        <!-- 2. Création d'applications mobiles -->
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </div>
+          <div class="service-info">
+            <div class="service-title-row">
+              <h3 class="service-title" data-i18n="srvMobileTitle">Création d’applications mobiles</h3>
+            </div>
+            <p class="service-desc" data-i18n="srvMobileDesc">Applications fluides, ergonomiques et pensées pour offrir une expérience intuitive.</p>
+          </div>
+        </article>
+
+        <!-- 3. Montage vidéo -->
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+          </div>
+          <div class="service-info">
+            <div class="service-title-row">
+              <h3 class="service-title" data-i18n="srvVideoTitle">Montage vidéo</h3>
+            </div>
+            <p class="service-desc" data-i18n="srvVideoDesc">Montage dynamique, étalonnage et habillage professionnel pour captiver votre audience.</p>
+          </div>
+        </article>
+
+        <!-- 4. Motion design -->
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+              <path d="M2 2l7.586 7.586"></path>
+              <circle cx="11" cy="11" r="2"></circle>
+            </svg>
+          </div>
+          <div class="service-info">
+            <div class="service-title-row">
+              <h3 class="service-title" data-i18n="srvMotionTitle">Motion design</h3>
+            </div>
+            <p class="service-desc" data-i18n="srvMotionDesc">Animations graphiques modernes, présentations animées et identités visuelles percutantes.</p>
+          </div>
+        </article>
+
+        <!-- 5. Intelligence artificielle -->
+        <article class="service-card featured-ai">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+              <rect x="9" y="9" width="6" height="6"></rect>
+              <line x1="9" y1="1" x2="9" y2="4"></line>
+              <line x1="15" y1="1" x2="15" y2="4"></line>
+              <line x1="9" y1="20" x2="9" y2="23"></line>
+              <line x1="15" y1="20" x2="15" y2="23"></line>
+              <line x1="20" y1="9" x2="23" y2="9"></line>
+              <line x1="20" y1="14" x2="23" y2="14"></line>
+              <line x1="1" y1="9" x2="4" y2="9"></line>
+              <line x1="1" y1="14" x2="4" y2="14"></line>
+            </svg>
+          </div>
+          <div class="service-info">
+            <div class="service-title-row">
+              <h3 class="service-title" data-i18n="srvAiTitle">Intelligence artificielle</h3>
+              <span class="ai-badge" data-i18n="srvAiBadge">Maîtrise avancée</span>
+            </div>
+            <p class="service-desc" data-i18n="srvAiDesc">Intégration d’outils IA, automatisation intelligente et solutions numériques assistées par IA.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION PROJETS (CARTES AVEC FILTRES)
+         ====================================================================== -->
+    <section class="section-block" id="projets" aria-labelledby="projectsTitle">
+      <div class="section-header-row">
+        <div>
+          <div class="section-title-group">
+            <div class="section-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h2 class="section-title" id="projectsTitle" data-i18n="projectsHeading">Projets</h2>
+          </div>
+        </div>
+
+        <!-- Barre de filtres -->
+        <div class="filter-bar" role="tablist" aria-label="Filtrer les projets">
+          <button type="button" class="filter-btn active" data-filter="all" data-i18n="filterAll">Tous (5)</button>
+          <button type="button" class="filter-btn" data-filter="completed" data-i18n="filterDone">Terminés (2)</button>
+          <button type="button" class="filter-btn" data-filter="in-progress" data-i18n="filterDev">En développement (3)</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- Projet 1 : Tracklea -->
+        <article class="project-card" data-status="completed">
+          <div>
+            <div class="project-card-top">
+              <div class="project-cat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="6" y1="12" x2="10" y2="12"></line>
+                  <line x1="8" y1="10" x2="8" y2="14"></line>
+                  <line x1="15" y1="13" x2="15.01" y2="13"></line>
+                  <line x1="18" y1="11" x2="18.01" y2="11"></line>
+                  <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+                </svg>
+              </div>
+              <span class="status-badge completed">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span data-i18n="statusCompleted">Terminé</span>
+              </span>
+            </div>
+            <h3 class="project-title">Tracklea</h3>
+            <p class="project-desc" data-i18n="proj1Desc">Jeu vidéo complet conçu avec une expérience interactive immersive et une prise en main fluide.</p>
+          </div>
+          <div class="project-footer">
+            <span class="project-tag" data-i18n="proj1Tag">Jeu vidéo</span>
+            <span>01</span>
+          </div>
+        </article>
+
+        <!-- Projet 2 : Lingua Pro -->
+        <article class="project-card" data-status="completed">
+          <div>
+            <div class="project-card-top">
+              <div class="project-cat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 8l6 6"></path>
+                  <path d="M4 14l6-6 2-3"></path>
+                  <path d="M2 5h12"></path>
+                  <path d="M7 2h1"></path>
+                  <path d="M22 22l-5-10-5 10"></path>
+                  <path d="M14 18h6"></path>
+                </svg>
+              </div>
+              <span class="status-badge completed">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span data-i18n="statusCompletedFem">Terminée</span>
+              </span>
+            </div>
+            <h3 class="project-title">Lingua Pro</h3>
+            <p class="project-desc" data-i18n="proj2Desc">Application mobile de traduction de langues rapide, claire et accessible pour faciliter la communication.</p>
+          </div>
+          <div class="project-footer">
+            <span class="project-tag" data-i18n="proj2Tag">Application de traduction</span>
+            <span>02</span>
+          </div>
+        </article>
+
+        <!-- Projet 3 : Réseau social -->
+        <article class="project-card" data-status="in-progress">
+          <div>
+            <div class="project-card-top">
+              <div class="project-cat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <span class="status-badge in-progress">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span data-i18n="statusInProgress">En développement</span>
+              </span>
+            </div>
+            <h3 class="project-title" data-i18n="proj3Title">Réseau social</h3>
+            <p class="project-desc" data-i18n="proj3Desc">Plateforme sociale moderne pensée pour connecter les utilisateurs, partager du contenu et favoriser les échanges.</p>
+          </div>
+          <div class="project-footer">
+            <span class="project-tag" data-i18n="proj3Tag">Application sociale</span>
+            <span>03</span>
+          </div>
+        </article>
+
+        <!-- Projet 4 : Plateforme de vente type Alibaba pour la Guinée -->
+        <article class="project-card" data-status="in-progress">
+          <div>
+            <div class="project-card-top">
+              <div class="project-cat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+              </div>
+              <span class="status-badge in-progress">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span data-i18n="statusInProgress">En développement</span>
+              </span>
+            </div>
+            <h3 class="project-title" data-i18n="proj4Title">Plateforme de vente pour la Guinée</h3>
+            <p class="project-desc" data-i18n="proj4Desc">Marketplace B2B et B2C de type Alibaba adaptée au marché guinéen pour relier fournisseurs, commerçants et acheteurs.</p>
+          </div>
+          <div class="project-footer">
+            <span class="project-tag" data-i18n="proj4Tag">E-commerce & Marketplace</span>
+            <span>04</span>
+          </div>
+        </article>
+
+        <!-- Projet 5 : IA du commerce et du business -->
+        <article class="project-card" data-status="in-progress">
+          <div>
+            <div class="project-card-top">
+              <div class="project-cat-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                  <polyline points="16 7 22 7 22 13"></polyline>
+                </svg>
+              </div>
+              <span class="status-badge in-progress">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span data-i18n="statusInProgress">En développement</span>
+              </span>
+            </div>
+            <h3 class="project-title" data-i18n="proj5Title">IA du commerce et du business</h3>
+            <p class="project-desc" data-i18n="proj5Desc">Solution d’intelligence artificielle dédiée à l’optimisation des ventes, à l’analyse commerciale et à l’aide à la décision.</p>
+          </div>
+          <div class="project-footer">
+            <span class="project-tag" data-i18n="proj5Tag">Intelligence Artificielle</span>
+            <span>05</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION CONTACT (BOUTONS D'ACTION DIRECTS)
+         ====================================================================== -->
+    <section class="section-block" id="contact" aria-labelledby="contactTitle">
+      <div class="section-header">
+        <div class="section-title-group">
+          <div class="section-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+          </div>
+          <h2 class="section-title" id="contactTitle" data-i18n="contactHeading">Contact</h2>
+        </div>
+        <p class="section-subtitle" data-i18n="contactSub">Discutons de votre prochain site web, application mobile ou projet vidéo.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- WhatsApp -->
+        <div class="contact-card">
+          <div class="contact-card-header">
+            <div class="contact-icon whatsapp" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </div>
+            <div class="contact-meta">
+              <div class="contact-label">WhatsApp</div>
+              <div class="contact-value">+224 628 44 97 71</div>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a href="https://wa.me/224628449771" target="_blank" rel="noopener noreferrer" class="action-btn whatsapp-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+              <span data-i18n="btnWhatsapp">Écrire sur WhatsApp</span>
+            </a>
+            <button type="button" class="copy-btn" data-copy="+224 628 44 97 71" data-i18n-title="copyTooltip" title="Copier">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- E-mail 1 -->
+        <div class="contact-card">
+          <div class="contact-card-header">
+            <div class="contact-icon email" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <div class="contact-meta">
+              <div class="contact-label" data-i18n="email1Label">E-mail principal</div>
+              <div class="contact-value">ivanefofana55@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:ivanefofana55@gmail.com" class="action-btn mail-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span data-i18n="btnEmail">Envoyer un e-mail</span>
+            </a>
+            <button type="button" class="copy-btn" data-copy="ivanefofana55@gmail.com" data-i18n-title="copyTooltip" title="Copier">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- E-mail 2 -->
+        <div class="contact-card">
+          <div class="contact-card-header">
+            <div class="contact-icon email" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
+            <div class="contact-meta">
+              <div class="contact-label" data-i18n="email2Label">E-mail secondaire</div>
+              <div class="contact-value">mesapplis4@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a href="mailto:mesapplis4@gmail.com" class="action-btn mail-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span data-i18n="btnEmail">Envoyer un e-mail</span>
+            </a>
+            <button type="button" class="copy-btn" data-copy="mesapplis4@gmail.com" data-i18n-title="copyTooltip" title="Copier">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       PIED DE PAGE
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="footer-brand">Ivan Fofana</div>
+    <div data-i18n="footerNote">Kankan, Guinée — Tous droits réservés</div>
+  </footer>
+
+  <!-- Notification Toast (Hors ligne, remplace alert) -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastText">Copié dans le presse-papiers</span>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT : DÉTECTION AUTOMATIQUE UNIVERSELLE DES LANGUES, FILTRES & PHOTO
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. DICTIONNAIRE MULTILINGUE UNIVERSEL (20 LANGUES HORS LIGNE)
+         ---------------------------------------------------------------------- */
+      const baseEnglish = {
+        availableBadge: "Available for projects",
+        bannerEyebrow: "Professional Portfolio",
+        bannerTagline: "Digital Solutions, Visual Creation & Artificial Intelligence",
+        roleTitle: "Web Developer & Video Editor",
+        location: "Kankan, Guinea",
+        presentation: "I create websites, mobile applications, and motion design videos. Every project is crafted for your clients, from the first sketch to online launch. I also have strong expertise in artificial intelligence.",
+        ctaContact: "Contact me",
+        ctaProjects: "View my projects",
+        servicesHeading: "Services",
+        servicesSub: "Comprehensive skills to design, build, and elevate your digital projects.",
+        srvWebTitle: "Website Development",
+        srvWebDesc: "Showcase websites, custom platforms, and fast mobile-friendly interfaces.",
+        srvMobileTitle: "Mobile App Development",
+        srvMobileDesc: "Smooth, ergonomic mobile apps designed for an intuitive user experience.",
+        srvVideoTitle: "Video Editing",
+        srvVideoDesc: "Dynamic editing, color grading, and professional finishing to captivate your audience.",
+        srvMotionTitle: "Motion Design",
+        srvMotionDesc: "Modern graphic animations, animated presentations, and impactful visual identities.",
+        srvAiTitle: "Artificial Intelligence",
+        srvAiBadge: "Advanced Mastery",
+        srvAiDesc: "AI tool integration, smart automation, and AI-powered business solutions.",
+        projectsHeading: "Projects",
+        filterAll: "All (5)",
+        filterDone: "Completed (2)",
+        filterDev: "In Development (3)",
+        statusCompleted: "Completed",
+        statusCompletedFem: "Completed",
+        statusInProgress: "In Development",
+        proj1Desc: "Complete video game crafted with an immersive interactive experience and smooth gameplay.",
+        proj1Tag: "Video Game",
+        proj2Desc: "Fast, clear, and accessible mobile language translation app built for seamless communication.",
+        proj2Tag: "Translation App",
+        proj3Title: "Social Network",
+        proj3Desc: "Modern social platform designed to connect users, share content, and foster community engagement.",
+        proj3Tag: "Social Platform",
+        proj4Title: "Guinea Marketplace Platform",
+        proj4Desc: "Alibaba-style B2B & B2C e-commerce platform tailored for Guinea to connect suppliers, merchants, and buyers.",
+        proj4Tag: "E-Commerce & Marketplace",
+        proj5Title: "Commerce & Business AI",
+        proj5Desc: "Artificial intelligence solution dedicated to sales optimization, business analytics, and smart decision-making.",
+        proj5Tag: "Artificial Intelligence",
+        contactHeading: "Contact",
+        contactSub: "Let's discuss your next website, mobile application, or video project.",
+        btnWhatsapp: "Message on WhatsApp",
+        email1Label: "Primary Email",
+        email2Label: "Secondary Email",
+        btnEmail: "Send an Email",
+        copyTooltip: "Copy",
+        toastCopied: "Copied:",
+        footerNote: "Kankan, Guinea — All rights reserved"
+      };
+
+      const translations = {
+        fr: {
+          availableBadge: "Disponible pour projets",
+          bannerEyebrow: "Portfolio Professionnel",
+          bannerTagline: "Solutions Digitales, Création Visuelle & Intelligence Artificielle",
+          roleTitle: "Développeur web et monteur vidéo",
+          location: "Kankan, Guinée",
+          presentation: "Je crée des sites web, des applications mobiles et des vidéos en motion design. Chaque projet est pensé pour vos clients, du premier croquis à la mise en ligne. Je maîtrise aussi très bien l’intelligence artificielle.",
+          ctaContact: "Me contacter",
+          ctaProjects: "Voir mes projets",
+          servicesHeading: "Services",
+          servicesSub: "Des compétences complètes pour concevoir, développer et valoriser vos projets.",
+          srvWebTitle: "Création de sites web",
+          srvWebDesc: "Sites vitrines, plateformes sur mesure et interfaces rapides adaptées aux mobiles.",
+          srvMobileTitle: "Création d’applications mobiles",
+          srvMobileDesc: "Applications fluides, ergonomiques et pensées pour offrir une expérience intuitive.",
+          srvVideoTitle: "Montage vidéo",
+          srvVideoDesc: "Montage dynamique, étalonnage et habillage professionnel pour captiver votre audience.",
+          srvMotionTitle: "Motion design",
+          srvMotionDesc: "Animations graphiques modernes, présentations animées et identités visuelles percutantes.",
+          srvAiTitle: "Intelligence artificielle",
+          srvAiBadge: "Maîtrise avancée",
+          srvAiDesc: "Intégration d’outils IA, automatisation intelligente et solutions numériques assistées par IA.",
+          projectsHeading: "Projets",
+          filterAll: "Tous (5)",
+          filterDone: "Terminés (2)",
+          filterDev: "En développement (3)",
+          statusCompleted: "Terminé",
+          statusCompletedFem: "Terminée",
+          statusInProgress: "En développement",
+          proj1Desc: "Jeu vidéo complet conçu avec une expérience interactive immersive et une prise en main fluide.",
+          proj1Tag: "Jeu vidéo",
+          proj2Desc: "Application mobile de traduction de langues rapide, claire et accessible pour faciliter la communication.",
+          proj2Tag: "Application de traduction",
+          proj3Title: "Réseau social",
+          proj3Desc: "Plateforme sociale moderne pensée pour connecter les utilisateurs, partager du contenu et favoriser les échanges.",
+          proj3Tag: "Application sociale",
+          proj4Title: "Plateforme de vente pour la Guinée",
+          proj4Desc: "Marketplace B2B et B2C de type Alibaba adaptée au marché guinéen pour relier fournisseurs, commerçants et acheteurs.",
+          proj4Tag: "E-commerce & Marketplace",
+          proj5Title: "IA du commerce et du business",
+          proj5Desc: "Solution d’intelligence artificielle dédiée à l’optimisation des ventes, à l’analyse commerciale et à l’aide à la décision.",
+          proj5Tag: "Intelligence Artificielle",
+          contactHeading: "Contact",
+          contactSub: "Discutons de votre prochain site web, application mobile ou projet vidéo.",
+          btnWhatsapp: "Écrire sur WhatsApp",
+          email1Label: "E-mail principal",
+          email2Label: "E-mail secondaire",
+          btnEmail: "Envoyer un e-mail",
+          copyTooltip: "Copier",
+          toastCopied: "Copié :",
+          footerNote: "Kankan, Guinée — Tous droits réservés"
+        },
+        en: baseEnglish,
+        es: {
+          availableBadge: "Disponible para proyectos",
+          bannerEyebrow: "Portafolio Profesional",
+          bannerTagline: "Soluciones Digitales, Creación Visual e Inteligencia Artificial",
+          roleTitle: "Desarrollador web y editor de video",
+          location: "Kankan, Guinea",
+          presentation: "Creo sitios web, aplicaciones móviles y videos en motion design. Cada proyecto está pensado para tus clientes, desde el primer boceto hasta su publicación. También domino muy bien la inteligencia artificial.",
+          ctaContact: "Contáctame",
+          ctaProjects: "Ver mis proyectos",
+          servicesHeading: "Servicios",
+          servicesSub: "Habilidades completas para diseñar, desarrollar y potenciar tus proyectos.",
+          srvWebTitle: "Creación de sitios web",
+          srvWebDesc: "Sitios corporativos, plataformas a medida e interfaces rápidas adaptadas a móviles.",
+          srvMobileTitle: "Creación de aplicaciones móviles",
+          srvMobileDesc: "Aplicaciones fluidas, ergonómicas y pensadas para ofrecer una experiencia intuitiva.",
+          srvVideoTitle: "Edición de video",
+          srvVideoDesc: "Edición dinámica, etalonaje y acabado profesional para cautivar a tu audiencia.",
+          srvMotionTitle: "Motion design",
+          srvMotionDesc: "Animaciones gráficas modernas, presentaciones animadas e identidades visuales impactantes.",
+          srvAiTitle: "Inteligencia artificial",
+          srvAiBadge: "Dominio avanzado",
+          srvAiDesc: "Integración de herramientas de IA, automatización inteligente y soluciones asistidas por IA.",
+          projectsHeading: "Proyectos",
+          filterAll: "Todos (5)",
+          filterDone: "Completados (2)",
+          filterDev: "En desarrollo (3)",
+          statusCompleted: "Completado",
+          statusCompletedFem: "Completada",
+          statusInProgress: "En desarrollo",
+          proj1Desc: "Videojuego completo diseñado con una experiencia interactiva inmersiva y jugabilidad fluida.",
+          proj1Tag: "Videojuego",
+          proj2Desc: "Aplicación móvil de traducción de idiomas rápida, clara y accesible para facilitar la comunicación.",
+          proj2Tag: "App de traducción",
+          proj3Title: "Red social",
+          proj3Desc: "Plataforma social moderna pensada para conectar usuarios, compartir contenido y fomentar el intercambio.",
+          proj3Tag: "Plataforma social",
+          proj4Title: "Plataforma de ventas para Guinea",
+          proj4Desc: "Marketplace B2B y B2C tipo Alibaba adaptado al mercado guineano para conectar proveedores y compradores.",
+          proj4Tag: "Comercio electrónico",
+          proj5Title: "IA de comercio y negocios",
+          proj5Desc: "Solución de inteligencia artificial dedicada a optimizar ventas, análisis comercial y toma de decisiones.",
+          proj5Tag: "Inteligencia Artificial",
+          contactHeading: "Contacto",
+          contactSub: "Hablemos de tu próximo sitio web, aplicación móvil o proyecto de video.",
+          btnWhatsapp: "Escribir por WhatsApp",
+          email1Label: "Correo principal",
+          email2Label: "Correo secundario",
+          btnEmail: "Enviar correo",
+          copyTooltip: "Copiar",
+          toastCopied: "Copiado:",
+          footerNote: "Kankan, Guinea — Todos los derechos reservados"
+        },
+        pt: {
+          availableBadge: "Disponível para projetos",
+          bannerEyebrow: "Portfólio Profissional",
+          bannerTagline: "Soluções Digitais, Criação Visual e Inteligência Artificial",
+          roleTitle: "Desenvolvedor web e editor de vídeo",
+          location: "Kankan, Guiné",
+          presentation: "Crio sites, aplicativos móveis e vídeos em motion design. Cada projeto é pensado para os seus clientes, do primeiro esboço ao lançamento online. Também domino muito bem a inteligência artificial.",
+          ctaContact: "Entrar em contato",
+          ctaProjects: "Ver meus projetos",
+          servicesHeading: "Serviços",
+          servicesSub: "Competências completas para criar, desenvolver e valorizar os seus projetos.",
+          srvWebTitle: "Criação de sites",
+          srvWebDesc: "Sites institucionais, plataformas sob medida e interfaces rápidas adaptadas para celulares.",
+          srvMobileTitle: "Criação de aplicativos móveis",
+          srvMobileDesc: "Aplicativos fluidos, ergonômicos e pensados para oferecer uma experiência intuitiva.",
+          srvVideoTitle: "Edição de vídeo",
+          srvVideoDesc: "Edição dinâmica, correção de cor e acabamento profissional para cativar o seu público.",
+          srvMotionTitle: "Motion design",
+          srvMotionDesc: "Animações gráficas modernas, apresentações animadas e identidades visuais marcantes.",
+          srvAiTitle: "Inteligência artificial",
+          srvAiBadge: "Domínio avançado",
+          srvAiDesc: "Integração de ferramentas de IA, automação inteligente e soluções assistidas por IA.",
+          projectsHeading: "Projetos",
+          filterAll: "Todos (5)",
+          filterDone: "Concluídos (2)",
+          filterDev: "Em desenvolvimento (3)",
+          statusCompleted: "Concluído",
+          statusCompletedFem: "Concluída",
+          statusInProgress: "Em desenvolvimento",
+          proj1Desc: "Jogo eletrônico completo criado com experiência interativa imersiva e jogabilidade fluida.",
+          proj1Tag: "Jogo eletrônico",
+          proj2Desc: "Aplicativo móvel de tradução de idiomas rápido, claro e acessível para facilitar a comunicação.",
+          proj2Tag: "App de tradução",
+          proj3Title: "Rede social",
+          proj3Desc: "Plataforma social moderna pensada para conectar usuários, compartilhar conteúdo e promover interações.",
+          proj3Tag: "Plataforma social",
+          proj4Title: "Plataforma de vendas para a Guiné",
+          proj4Desc: "Marketplace B2B e B2C estilo Alibaba adaptado ao mercado guineense para conectar fornecedores e compradores.",
+          proj4Tag: "E-commerce & Marketplace",
+          proj5Title: "IA do comércio e negócios",
+          proj5Desc: "Solução de inteligência artificial dedicada à otimização de vendas, análise comercial e apoio à decisão.",
+          proj5Tag: "Inteligência Artificial",
+          contactHeading: "Contato",
+          contactSub: "Vamos conversar sobre o seu próximo site, aplicativo móvel ou projeto de vídeo.",
+          btnWhatsapp: "Falar no WhatsApp",
+          email1Label: "E-mail principal",
+          email2Label: "E-mail secundário",
+          btnEmail: "Enviar e-mail",
+          copyTooltip: "Copiar",
+          toastCopied: "Copiado:",
+          footerNote: "Kankan, Guiné — Todos os direitos reservados"
+        },
+        ar: {
+          availableBadge: "متاح للمشاريع",
+          bannerEyebrow: "ملف الأعمال الاحترافي",
+          bannerTagline: "الحلول الرقمية، التصميم البصري والذكاء الاصطناعي",
+          roleTitle: "مطور ويب ومونتير فيديو",
+          location: "كانكان، غينيا",
+          presentation: "أقوم بإنشاء مواقع الويب وتطبيقات الهاتف ومقاطع الفيديو بتقنية الموشن جرافيك. يتم تصميم كل مشروع خصيصاً لعملائك، من الفكرة الأولى وحتى الإطلاق. كما أتقن الذكاء الاصطناعي بشكل ممتاز.",
+          ctaContact: "تواصل معي",
+          ctaProjects: "استعرض مشاريعي",
+          servicesHeading: "الخدمات",
+          servicesSub: "مهارات متكاملة لتصميم وتطوير وإبراز مشاريعك الرقمية.",
+          srvWebTitle: "تصميم وتطوير مواقع الويب",
+          srvWebDesc: "مواقع تعريفية، منصات مخصصة وواجهات سريعة متوافقة مع الهواتف الذكية.",
+          srvMobileTitle: "تطوير تطبيقات الهاتف",
+          srvMobileDesc: "تطبيقات سلسة وسهلة الاستخدام مصممة لتقديم تجربة مميزة.",
+          srvVideoTitle: "مونتاج الفيديو",
+          srvVideoDesc: "مونتاج احترافي وتصحيح ألوان وإخراج بصري جذاب لجمهورك.",
+          srvMotionTitle: "موشن جرافيك",
+          srvMotionDesc: "رسوم متحركة عصرية وعروض تقديمية وهويات بصرية مؤثرة.",
+          srvAiTitle: "الذكاء الاصطناعي",
+          srvAiBadge: "إتقان متقدم",
+          srvAiDesc: "دمج أدوات الذكاء الاصطناعي والأتمتة الذكية والحلول الرقمية المدعومة بالذكاء الاصطناعي.",
+          projectsHeading: "المشاريع",
+          filterAll: "الكل (5)",
+          filterDone: "مكتملة (2)",
+          filterDev: "قيد التطوير (3)",
+          statusCompleted: "مكتمل",
+          statusCompletedFem: "مكتملة",
+          statusInProgress: "قيد التطوير",
+          proj1Desc: "لعبة فيديو متكاملة مصممة بتجربة تفاعلية غامرة وأسلوب لعب سلس.",
+          proj1Tag: "لعبة فيديو",
+          proj2Desc: "تطبيق هاتف لترجمة اللغات سريع وواضح لتسهيل التواصل بين الثقافات.",
+          proj2Tag: "تطبيق ترجمة",
+          proj3Title: "شبكة اجتماعية",
+          proj3Desc: "منصة تواصل اجتماعي حديثة لربط المستخدمين ومشاركة المحتوى وتبادل الأفكار.",
+          proj3Tag: "منصة اجتماعية",
+          proj4Title: "منصة تجارية لغينيا",
+          proj4Desc: "سوق إلكتروني على غرار علي بابا مخصص للسوق الغيني لربط الموردين والتجار والمشترين.",
+          proj4Tag: "تجارة إلكترونية",
+          proj5Title: "ذكاء اصطناعي للتجارة والأعمال",
+          proj5Desc: "حل ذكاء اصطناعي مخصص لتحسين المبيعات وتحليل الأعمال ودعم اتخاذ القرار.",
+          proj5Tag: "الذكاء الاصطناعي",
+          contactHeading: "التواصل",
+          contactSub: "دعنا نناقش مشروعك القادم سواء كان موقع ويب أو تطبيق هاتف أو فيديو.",
+          btnWhatsapp: "مراسلة عبر واتساب",
+          email1Label: "البريد الإلكتروني الرئيسي",
+          email2Label: "البريد الإلكتروني الثانوي",
+          btnEmail: "إرسال بريد إلكتروني",
+          copyTooltip: "نسخ",
+          toastCopied: "تم النسخ:",
+          footerNote: "كانكان، غينيا — جميع الحقوق محفوظة"
+        },
+        de: {
+          availableBadge: "Verfügbar für Projekte",
+          bannerEyebrow: "Professionelles Portfolio",
+          bannerTagline: "Digitale Lösungen, Visuelle Gestaltung & Künstliche Intelligenz",
+          roleTitle: "Webentwickler & Video-Editor",
+          location: "Kankan, Guinea",
+          presentation: "Ich erstelle Websites, mobile Apps und Motion-Design-Videos. Jedes Projekt wird für Ihre Kunden konzipiert – von der ersten Skizze bis zum Online-Start. Zudem beherrsche ich künstliche Intelligenz sehr gut.",
+          ctaContact: "Kontakt aufnehmen",
+          ctaProjects: "Projekte ansehen",
+          servicesHeading: "Leistungen",
+          servicesSub: "Umfassende Kompetenzen für Design, Entwicklung und Erfolg Ihrer Projekte.",
+          srvWebTitle: "Webentwicklung",
+          srvWebDesc: "Unternehmenswebsites, maßgeschneiderte Plattformen und schnelle mobile Oberflächen.",
+          srvMobileTitle: "Mobile App-Entwicklung",
+          srvMobileDesc: "Flüssige, ergonomische Apps für ein intuitives Nutzererlebnis.",
+          srvVideoTitle: "Videoschnitt",
+          srvVideoDesc: "Dynamischer Schnitt, Farbkorrektur und professionelles Finish für Ihr Publikum.",
+          srvMotionTitle: "Motion Design",
+          srvMotionDesc: "Moderne Grafikanimationen und eindrucksvolle visuelle Identitäten.",
+          srvAiTitle: "Künstliche Intelligenz",
+          srvAiBadge: "Hohe Expertise",
+          srvAiDesc: "KI-Integration, intelligente Automatisierung und KI-gestützte Geschäftslösungen.",
+          projectsHeading: "Projekte",
+          filterAll: "Alle (5)",
+          filterDone: "Abgeschlossen (2)",
+          filterDev: "In Entwicklung (3)",
+          statusCompleted: "Abgeschlossen",
+          statusCompletedFem: "Abgeschlossen",
+          statusInProgress: "In Entwicklung",
+          proj1Desc: "Komplettes Videospiel mit immersiver Interaktion und flüssigem Gameplay.",
+          proj1Tag: "Videospiel",
+          proj2Desc: "Schnelle und übersichtliche mobile Übersetzungs-App für reibungslose Kommunikation.",
+          proj2Tag: "Übersetzungs-App",
+          proj3Title: "Soziales Netzwerk",
+          proj3Desc: "Moderne soziale Plattform zum Vernetzen von Nutzern und Teilen von Inhalten.",
+          proj3Tag: "Soziale Plattform",
+          proj4Title: "Verkaufsplattform für Guinea",
+          proj4Desc: "B2B- & B2C-Marktplatz im Alibaba-Stil für Guinea zur Verbindung von Händlern und Käufern.",
+          proj4Tag: "E-Commerce & Marktplatz",
+          proj5Title: "KI für Handel & Business",
+          proj5Desc: "KI-Lösung zur Verkaufsoptimierung, Geschäftsanalyse und Entscheidungsfindung.",
+          proj5Tag: "Künstliche Intelligenz",
+          contactHeading: "Kontakt",
+          contactSub: "Lassen Sie uns über Ihre nächste Website, App oder Ihr Videoprojekt sprechen.",
+          btnWhatsapp: "Auf WhatsApp schreiben",
+          email1Label: "Haupt-E-Mail",
+          email2Label: "Zweite E-Mail",
+          btnEmail: "E-Mail senden",
+          copyTooltip: "Kopieren",
+          toastCopied: "Kopiert:",
+          footerNote: "Kankan, Guinea — Alle Rechte vorbehalten"
+        },
+        it: {
+          availableBadge: "Disponibile per progetti",
+          bannerEyebrow: "Portfolio Professionale",
+          bannerTagline: "Soluzioni Digitali, Creazione Visiva e Intelligenza Artificiale",
+          roleTitle: "Sviluppatore web e video editor",
+          location: "Kankan, Guinea",
+          presentation: "Creo siti web, applicazioni mobili e video in motion design. Ogni progetto è pensato per i tuoi clienti, dal primo schizzo alla messa online. Padroneggio molto bene anche l’intelligenza artificiale.",
+          ctaContact: "Contattami",
+          ctaProjects: "Vedi i progetti",
+          servicesHeading: "Servizi",
+          servicesSub: "Competenze complete per progettare, sviluppare e valorizzare i tuoi progetti.",
+          srvWebTitle: "Creazione di siti web",
+          srvWebDesc: "Siti vetrina, piattaforme su misura e interfacce veloci adatte ai dispositivi mobili.",
+          srvMobileTitle: "Creazione di app mobili",
+          srvMobileDesc: "Applicazioni fluide ed ergonomiche pensate per un’esperienza intuitiva.",
+          srvVideoTitle: "Montaggio video",
+          srvVideoDesc: "Montaggio dinamico, color grading e grafica professionale per coinvolgere il pubblico.",
+          srvMotionTitle: "Motion design",
+          srvMotionDesc: "Animazioni grafiche moderne e identità visive di forte impatto.",
+          srvAiTitle: "Intelligenza artificiale",
+          srvAiBadge: "Padronanza avanzata",
+          srvAiDesc: "Integrazione di strumenti IA, automazione intelligente e soluzioni business.",
+          projectsHeading: "Progetti",
+          filterAll: "Tutti (5)",
+          filterDone: "Completati (2)",
+          filterDev: "In sviluppo (3)",
+          statusCompleted: "Completato",
+          statusCompletedFem: "Completata",
+          statusInProgress: "In sviluppo",
+          proj1Desc: "Videogioco completo progettato con un’esperienza interattiva immersiva e fluida.",
+          proj1Tag: "Videogioco",
+          proj2Desc: "App mobile di traduzione linguistica rapida e chiara per facilitare la comunicazione.",
+          proj2Tag: "App di traduzione",
+          proj3Title: "Social network",
+          proj3Desc: "Piattaforma social moderna per connettere gli utenti e condividere contenuti.",
+          proj3Tag: "Piattaforma social",
+          proj4Title: "Piattaforma di vendita per la Guinea",
+          proj4Desc: "Marketplace B2B e B2C stile Alibaba adattato alla Guinea per collegare fornitori e acquirenti.",
+          proj4Tag: "E-commerce & Marketplace",
+          proj5Title: "IA per commercio e business",
+          proj5Desc: "Soluzione di intelligenza artificiale per ottimizzare le vendite e l’analisi commerciale.",
+          proj5Tag: "Intelligenza Artificiale",
+          contactHeading: "Contatti",
+          contactSub: "Parliamo del tuo prossimo sito web, app mobile o progetto video.",
+          btnWhatsapp: "Scrivi su WhatsApp",
+          email1Label: "E-mail principale",
+          email2Label: "E-mail secondaria",
+          btnEmail: "Invia un'e-mail",
+          copyTooltip: "Copia",
+          toastCopied: "Copiato:",
+          footerNote: "Kankan, Guinea — Tutti i diritti riservati"
+        },
+        ru: {
+          availableBadge: "Открыт для проектов",
+          bannerEyebrow: "Профессиональное портфолио",
+          bannerTagline: "Цифровые решения, визуальный дизайн и искусственный интеллект",
+          roleTitle: "Веб-разработчик и видеомонтажёр",
+          location: "Канкан, Гвинея",
+          presentation: "Я создаю веб-сайты, мобильные приложения и видео в стиле моушн-дизайн. Каждый проект продуман для ваших клиентов — от первого наброска до запуска. Также я отлично владею искусственным интеллектом.",
+          ctaContact: "Связаться",
+          ctaProjects: "Мои проекты",
+          servicesHeading: "Услуги",
+          servicesSub: "Комплексные навыки для создания, разработки и продвижения ваших проектов.",
+          srvWebTitle: "Создание веб-сайтов",
+          srvWebDesc: "Сайты-визитки, платформы на заказ и быстрые мобильные интерфейсы.",
+          srvMobileTitle: "Мобильные приложения",
+          srvMobileDesc: "Плавные и удобные приложения с интуитивно понятным интерфейсом.",
+          srvVideoTitle: "Видеомонтаж",
+          srvVideoDesc: "Динамичный монтаж, цветокоррекция и профессиональное оформление.",
+          srvMotionTitle: "Моушн-дизайн",
+          srvMotionDesc: "Современная графическая анимация и яркая визуальная подача.",
+          srvAiTitle: "Искусственный интеллект",
+          srvAiBadge: "Продвинутый уровень",
+          srvAiDesc: "Внедрение ИИ-инструментов, умная автоматизация и бизнес-решения.",
+          projectsHeading: "Проекты",
+          filterAll: "Все (5)",
+          filterDone: "Завершённые (2)",
+          filterDev: "В разработке (3)",
+          statusCompleted: "Завершён",
+          statusCompletedFem: "Завершена",
+          statusInProgress: "В разработке",
+          proj1Desc: "Полноценная видеоигра с захватывающим игровым процессом.",
+          proj1Tag: "Видеоигра",
+          proj2Desc: "Быстрое и удобное мобильное приложение для перевода языков.",
+          proj2Tag: "Переводчик",
+          proj3Title: "Социальная сеть",
+          proj3Desc: "Современная социальная платформа для общения и обмена контентом.",
+          proj3Tag: "Соцсеть",
+          proj4Title: "Торговая платформа для Гвинеи",
+          proj4Desc: "Маркетплейс B2B и B2C в стиле Alibaba для поставщиков и покупателей Гвинеи.",
+          proj4Tag: "Электронная коммерция",
+          proj5Title: "ИИ для торговли и бизнеса",
+          proj5Desc: "Решение на базе ИИ для оптимизации продаж и бизнес-аналитики.",
+          proj5Tag: "Искусственный интеллект",
+          contactHeading: "Контакты",
+          contactSub: "Обсудим ваш следующий сайт, мобильное приложение или видеопроект.",
+          btnWhatsapp: "Написать в WhatsApp",
+          email1Label: "Основной E-mail",
+          email2Label: "Дополнительный E-mail",
+          btnEmail: "Отправить письмо",
+          copyTooltip: "Копировать",
+          toastCopied: "Скопировано:",
+          footerNote: "Канкан, Гвинея — Все права защищены"
+        },
+        zh: {
+          availableBadge: "可承接项目",
+          bannerEyebrow: "个人专业作品集",
+          bannerTagline: "数字解决方案、视觉创意与人工智能",
+          roleTitle: "网页开发者与视频剪辑师",
+          location: "几内亚 · 康康 (Kankan)",
+          presentation: "我专注于网站开发、移动应用制作以及动态图形（Motion Design）视频创作。从最初的草图到正式上线，每个项目都为您的客户量身打造。同时我也非常精通人工智能技术。",
+          ctaContact: "联系我",
+          ctaProjects: "查看项目",
+          servicesHeading: "专业服务",
+          servicesSub: "全方位技能，助力您的数字项目从构思到落地。",
+          srvWebTitle: "网站开发",
+          srvWebDesc: "企业官网、定制平台及适配手机的极速响应式界面。",
+          srvMobileTitle: "移动应用开发",
+          srvMobileDesc: "流畅、符合人体工学的手机应用，提供直观的用户体验。",
+          srvVideoTitle: "视频剪辑",
+          srvVideoDesc: "节奏明快的剪辑、专业调色与包装，牢牢吸引观众目光。",
+          srvMotionTitle: "动态图形设计",
+          srvMotionDesc: "现代图形动画、动态演示与极具冲击力的视觉形象。",
+          srvAiTitle: "人工智能",
+          srvAiBadge: "深度精通",
+          srvAiDesc: "AI工具集成、智能自动化及人工智能驱动的商业解决方案。",
+          projectsHeading: "精选项目",
+          filterAll: "全部 (5)",
+          filterDone: "已完成 (2)",
+          filterDev: "开发中 (3)",
+          statusCompleted: "已完成",
+          statusCompletedFem: "已完成",
+          statusInProgress: "开发中",
+          proj1Desc: "完整的电子游戏作品，拥有沉浸式交互体验与流畅操作感。",
+          proj1Tag: "电子游戏",
+          proj2Desc: "快速、清晰、易用的多语言手机翻译应用，让沟通无障碍。",
+          proj2Tag: "翻译应用",
+          proj3Title: "社交网络",
+          proj3Desc: "现代化社交平台，旨在连接用户、分享内容并促进互动交流。",
+          proj3Tag: "社交平台",
+          proj4Title: "几内亚电商交易平台",
+          proj4Desc: "专为几内亚市场打造的阿里巴巴式 B2B 与 B2C 电商平台，连接供应商与买家。",
+          proj4Tag: "电子商务平台",
+          proj5Title: "商业与贸易人工智能",
+          proj5Desc: "专注于销售优化、商业分析与智能决策的人工智能解决方案。",
+          proj5Tag: "人工智能",
+          contactHeading: "联系方式",
+          contactSub: "欢迎洽谈您的下一个网站、移动应用或视频制作项目。",
+          btnWhatsapp: "WhatsApp 联系",
+          email1Label: "主要邮箱",
+          email2Label: "备用邮箱",
+          btnEmail: "发送邮件",
+          copyTooltip: "复制",
+          toastCopied: "已复制：",
+          footerNote: "几内亚康康 — 版权所有"
+        },
+        ja: {
+          availableBadge: "案件相談可能",
+          bannerEyebrow: "プロフェッショナル・ポートフォリオ",
+          bannerTagline: "デジタルソリューション・映像制作・人工知能",
+          roleTitle: "Web開発者・動画編集者",
+          location: "ギニア・カンカン",
+          presentation: "Webサイト、モバイルアプリ、モーショングラフィックス動画を制作しています。最初のスケッチから公開まで、お客様のために丁寧に設計します。人工知能（AI）にも精通しています。",
+          ctaContact: "お問い合わせ",
+          ctaProjects: "プロジェクトを見る",
+          servicesHeading: "サービス",
+          servicesSub: "企画・開発から価値向上まで一貫したスキルを提供します。",
+          srvWebTitle: "Webサイト制作",
+          srvWebDesc: "企業サイト、カスタムプラットフォーム、モバイル対応の高速UI。",
+          srvMobileTitle: "モバイルアプリ開発",
+          srvMobileDesc: "直感的で使いやすいスムーズなスマートフォンアプリ開発。",
+          srvVideoTitle: "動画編集",
+          srvVideoDesc: "視聴者を惹きつけるダイナミックな編集とカラーグレーディング。",
+          srvMotionTitle: "モーションデザイン",
+          srvMotionDesc: "洗練されたグラフィックアニメーションと印象的な映像表現。",
+          srvAiTitle: "人工知能 (AI)",
+          srvAiBadge: "高度な専門性",
+          srvAiDesc: "AIツール統合、業務自動化、AI活用ビジネスソリューション。",
+          projectsHeading: "プロジェクト",
+          filterAll: "すべて (5)",
+          filterDone: "完了 (2)",
+          filterDev: "開発中 (3)",
+          statusCompleted: "完了",
+          statusCompletedFem: "完了",
+          statusInProgress: "開発中",
+          proj1Desc: "没入感のある体験と快適な操作性を備えたビデオゲーム。",
+          proj1Tag: "ビデオゲーム",
+          proj2Desc: "スムーズなコミュニケーションを支える高速・多言語翻訳アプリ。",
+          proj2Tag: "翻訳アプリ",
+          proj3Title: "ソーシャルネットワーク",
+          proj3Desc: "ユーザー同士をつなぎ、コンテンツ共有と交流を促すSNSプラットフォーム。",
+          proj3Tag: "SNSアプリ",
+          proj4Title: "ギニア向けEC販売プラットフォーム",
+          proj4Desc: "ギニア市場向けに最適化されたアリババ型B2B・B2Cマーケットプレイス。",
+          proj4Tag: "EC・マーケットプレイス",
+          proj5Title: "商業・ビジネス向けAI",
+          proj5Desc: "売上最適化、商況分析、意思決定を支援するAIソリューション。",
+          proj5Tag: "人工知能",
+          contactHeading: "連絡先",
+          contactSub: "Webサイト、アプリ、動画制作のご相談はこちらから。",
+          btnWhatsapp: "WhatsAppで連絡",
+          email1Label: "メインメール",
+          email2Label: "サブメール",
+          btnEmail: "メールを送る",
+          copyTooltip: "コピー",
+          toastCopied: "コピーしました:",
+          footerNote: "ギニア・カンカン — All rights reserved"
+        },
+        ko: {
+          availableBadge: "프로젝트 의뢰 가능",
+          bannerEyebrow: "전문 포트폴리오",
+          bannerTagline: "디지털 솔루션, 영상 제작 및 인공지능",
+          roleTitle: "웹 개발자 & 영상 편집자",
+          location: "기니 캉칸",
+          presentation: "웹사이트, 모바일 앱, 모션 디자인 영상을 제작합니다. 첫 스케치부터 온라인 출시까지 고객을 위해 세심하게 설계합니다. 또한 인공지능 분야에도 뛰어난 역량을 갖추고 있습니다.",
+          ctaContact: "문의하기",
+          ctaProjects: "프로젝트 보기",
+          servicesHeading: "서비스",
+          servicesSub: "기획, 개발부터 가치 창출까지 완성도 높은 역량을 제공합니다.",
+          srvWebTitle: "웹사이트 제작",
+          srvWebDesc: "홍보 웹사이트, 맞춤형 플랫폼 및 모바일 최적화 인터페이스.",
+          srvMobileTitle: "모바일 앱 개발",
+          srvMobileDesc: "직관적인 사용자 경험을 제공하는 부드럽고 세련된 모바일 앱.",
+          srvVideoTitle: "영상 편집",
+          srvVideoDesc: "시청자를 사로잡는 역동적인 편집과 전문적인 색보정.",
+          srvMotionTitle: "모션 디자인",
+          srvMotionDesc: "현대적인 그래픽 애니메이션과 강렬한 비주얼 아이덴티티.",
+          srvAiTitle: "인공지능 (AI)",
+          srvAiBadge: "고급 숙련도",
+          srvAiDesc: "AI 도구 통합, 스마트 자동화 및 AI 기반 비즈니스 솔루션.",
+          projectsHeading: "프로젝트",
+          filterAll: "전체 (5)",
+          filterDone: "완료됨 (2)",
+          filterDev: "개발 중 (3)",
+          statusCompleted: "완료됨",
+          statusCompletedFem: "완료됨",
+          statusInProgress: "개발 중",
+          proj1Desc: "몰입감 있는 인터랙티브 경험과 부드러운 플레이를 갖춘 비디오 게임.",
+          proj1Tag: "비디오 게임",
+          proj2Desc: "원활한 소통을 위한 빠르고 직관적인 모바일 언어 번역 앱.",
+          proj2Tag: "번역 앱",
+          proj3Title: "소셜 네트워크",
+          proj3Desc: "사용자를 연결하고 콘텐츠 공유와 소통을 돕는 현대적 소셜 플랫폼.",
+          proj3Tag: "소셜 플랫폼",
+          proj4Title: "기니 맞춤형 판매 플랫폼",
+          proj4Desc: "공급업체와 구매자를 연결하는 기니 시장 맞춤형 알리바바 스타일 B2B/B2C 마켓.",
+          proj4Tag: "전자상거래",
+          proj5Title: "상거래 및 비즈니스 AI",
+          proj5Desc: "매출 최적화, 상업 분석 및 의사결정을 지원하는 인공지능 솔루션.",
+          proj5Tag: "인공지능",
+          contactHeading: "연락처",
+          contactSub: "다음 웹사이트, 모바일 앱 또는 영상 프로젝트에 대해 이야기해 보세요.",
+          btnWhatsapp: "WhatsApp 메시지",
+          email1Label: "기본 이메일",
+          email2Label: "보조 이메일",
+          btnEmail: "이메일 보내기",
+          copyTooltip: "복사",
+          toastCopied: "복사됨:",
+          footerNote: "기니 캉칸 — All rights reserved"
+        },
+        hi: Object.assign({}, baseEnglish, {
+          availableBadge: "प्रोजेक्ट्स के लिए उपलब्ध",
+          roleTitle: "वेब डेवलपर और वीडियो एडिटर",
+          location: "कंकन, गिनी",
+          presentation: "मैं वेबसाइट, मोबाइल एप्लिकेशन और मोशन डिज़ाइन वीडियो बनाता हूँ। हर प्रोजेक्ट आपके ग्राहकों के लिए पहले स्केच से लेकर ऑनलाइन लॉन्च तक तैयार किया जाता है। मुझे आर्टिफिशियल इंटेलिजेंस की भी बहुत अच्छी समझ है।",
+          ctaContact: "संपर्क करें",
+          ctaProjects: "प्रोजेक्ट्स देखें",
+          servicesHeading: "सेवाएं",
+          projectsHeading: "प्रोजेक्ट्स",
+          contactHeading: "संपर्क",
+          btnWhatsapp: "WhatsApp पर लिखें",
+          btnEmail: "ईमेल भेजें"
+        }),
+        tr: Object.assign({}, baseEnglish, {
+          availableBadge: "Projeler için uygun",
+          bannerEyebrow: "Profesyonel Portfolyo",
+          bannerTagline: "Dijital Çözümler, Görsel Tasarım ve Yapay Zeka",
+          roleTitle: "Web Geliştirici ve Video Editörü",
+          location: "Kankan, Gine",
+          presentation: "Web siteleri, mobil uygulamalar ve motion design videoları oluşturuyorum. Her proje ilk eskizden yayına kadar müşterileriniz için özenle tasarlanır. Yapay zeka konusunda da çok iyi bir uzmanlığa sahibim.",
+          ctaContact: "İletişime geç",
+          ctaProjects: "Projelerimi gör",
+          servicesHeading: "Hizmetler",
+          projectsHeading: "Projeler",
+          filterAll: "Tümü (5)",
+          filterDone: "Tamamlanan (2)",
+          filterDev: "Geliştiriliyor (3)",
+          statusCompleted: "Tamamlandı",
+          statusCompletedFem: "Tamamlandı",
+          statusInProgress: "Geliştiriliyor",
+          contactHeading: "İletişim",
+          btnWhatsapp: "WhatsApp'tan yaz",
+          btnEmail: "E-posta gönder"
+        }),
+        nl: Object.assign({}, baseEnglish, {
+          availableBadge: "Beschikbaar voor projecten",
+          roleTitle: "Webontwikkelaar & Video-editor",
+          location: "Kankan, Guinee",
+          presentation: "Ik maak websites, mobiele apps en motion design-video's. Elk project wordt voor uw klanten ontworpen, van de eerste schets tot de lancering. Ik beheers ook kunstmatige intelligentie uitstekend.",
+          ctaContact: "Contact opnemen",
+          ctaProjects: "Bekijk projecten",
+          servicesHeading: "Diensten",
+          projectsHeading: "Projecten",
+          contactHeading: "Contact"
+        }),
+        pl: Object.assign({}, baseEnglish, {
+          availableBadge: "Dostępny do projektów",
+          roleTitle: "Web Developer i Montażysta Wideo",
+          location: "Kankan, Gwinea",
+          presentation: "Tworzę strony internetowe, aplikacje mobilne i filmy motion design. Każdy projekt jest dopracowany dla Twoich klientów od pierwszego szkicu po publikację. Bardzo dobrze znam również sztuczną inteligencję.",
+          ctaContact: "Skontaktuj się",
+          ctaProjects: "Zobacz projekty",
+          servicesHeading: "Usługi",
+          projectsHeading: "Projekty",
+          contactHeading: "Kontakt"
+        }),
+        sw: Object.assign({}, baseEnglish, {
+          availableBadge: "Inapatikana kwa miradi",
+          bannerEyebrow: "Wasifu wa Kitaalamu",
+          bannerTagline: "Suluhisho za Kidijitali, Ubunifu wa Picha na Akili Bandia",
+          roleTitle: "Msanidi wa Tovuti na Mhariri wa Video",
+          location: "Kankan, Guinea",
+          presentation: "Ninaunda tovuti, programu za simu na video za motion design. Kila mradi unabuniwa kwa ajili ya wateja wako kuanzia mchoro wa kwanza hadi kuzinduliwa mtandaoni. Pia nina ujuzi mkubwa wa akili bandia (AI).",
+          ctaContact: "Wasiliana nami",
+          ctaProjects: "Tazama miradi",
+          servicesHeading: "Huduma",
+          projectsHeading: "Miradi",
+          filterAll: "Yote (5)",
+          filterDone: "Imekamilika (2)",
+          filterDev: "Inaendelea (3)",
+          statusCompleted: "Imekamilika",
+          statusCompletedFem: "Imekamilika",
+          statusInProgress: "Inaendelea",
+          contactHeading: "Mawasiliano",
+          btnWhatsapp: "Andika kwenye WhatsApp",
+          btnEmail: "Tuma barua pepe"
+        }),
+        ha: Object.assign({}, baseEnglish, {
+          availableBadge: "A shirye don ayyuka",
+          roleTitle: "Mai haɓaka yanar gizo da gyaran bidiyo",
+          location: "Kankan, Gini",
+          presentation: "Ina ƙirƙirar gidajen yanar gizo, manhajojin wayar hannu da bidiyon motion design. Ina kuma da ƙwarewa sosai a fannin fasahar wucin gadi (AI).",
+          ctaContact: "Tuntuɓe ni",
+          ctaProjects: "Duba ayyukana",
+          servicesHeading: "Ayyuka",
+          projectsHeading: "Ayyuka",
+          contactHeading: "Tuntuɓa"
+        }),
+        wo: Object.assign({}, baseEnglish, {
+          availableBadge: "Pare na ngir liggéey",
+          roleTitle: "Defarkat u dal i web ak monteur vidéo",
+          location: "Kankan, Gine",
+          presentation: "Maa ngi defar ay dal i web, ay appli ci telefon ak ay vidéo motion design. Maanaam xam naa bu baax intelligence artificielle itam.",
+          ctaContact: "Jokkool ak man",
+          ctaProjects: "Xool sama liggéey yi",
+          servicesHeading: "Liggéey yi",
+          projectsHeading: "Porose yi",
+          contactHeading: "Jokkook"
+        }),
+        ff: Object.assign({}, baseEnglish, {
+          availableBadge: "Heɓiima ngam golle",
+          roleTitle: "Mahowo lowe web e moƴƴinowo wideyoo",
+          location: "Kankan, Gine",
+          presentation: "Miɗo maha lowe web, jaaɓnirɗe cinndel e wideyooji motion design. Miɗo waawi kadi no feewi ganndal artificial (IA).",
+          ctaContact: "Jokkondir e am",
+          ctaProjects: "Ƴeew eɓɓooje am",
+          servicesHeading: "Golle",
+          projectsHeading: "Eɓɓooje",
+          contactHeading: "Jokkondiral"
+        }),
+        bm: Object.assign({}, baseEnglish, {
+          availableBadge: "Labɛnnen don baara kama",
+          roleTitle: "Web dilabaga ni wideyo ladilabaga",
+          location: "Kankan, Gine",
+          presentation: "N bɛ sitiwebw, telefɔni apilikasiyɔnw ni motion design wideyow dilan. N bɛ IA (Intelligence Artificielle) fana dɔn kosɛbɛ.",
+          ctaContact: "N sɔrɔ",
+          ctaProjects: "N ka baaraw lajɛ",
+          servicesHeading: "Baaraw",
+          projectsHeading: "Poroze",
+          contactHeading: "Kunnafoni"
+        })
+      };
+
+      const supportedLangs = Object.keys(translations);
+      const PREF_LANG_KEY = "ivan_fofana_lang_pref_v2";
+      let currentLang = "fr";
+
+      /* ----------------------------------------------------------------------
+         2. DÉTECTION AUTOMATIQUE UNIVERSELLE DE LA LANGUE DE L'APPAREIL
+         ---------------------------------------------------------------------- */
+      function detectDeviceLanguage() {
+        const candidates = [];
+
+        try {
+          if (Array.isArray(navigator.languages)) {
+            candidates.push.apply(candidates, navigator.languages);
+          }
+          if (navigator.language) candidates.push(navigator.language);
+          if (navigator.userLanguage) candidates.push(navigator.userLanguage);
+          if (navigator.browserLanguage) candidates.push(navigator.browserLanguage);
+          if (navigator.systemLanguage) candidates.push(navigator.systemLanguage);
+
+          // Vérification supplémentaire via l'API Intl de l'appareil
+          if (typeof Intl !== "undefined" && Intl.DateTimeFormat) {
+            const intlLocale = Intl.DateTimeFormat().resolvedOptions().locale;
+            if (intlLocale) candidates.push(intlLocale);
+          }
+        } catch (e) {
+          // Ignorer toute restriction
+        }
+
+        for (let i = 0; i < candidates.length; i++) {
+          const raw = String(candidates[i] || "").toLowerCase().trim();
+          if (!raw) continue;
+          const baseCode = raw.split(/[-_]/)[0];
+
+          // Correspondances spéciales pour langues africaines/régionales
+          if (baseCode === "fuf" || baseCode === "pulaar" || baseCode === "ful") return "ff";
+          if (baseCode === "man" || baseCode === "emk" || baseCode === "dyu") return "bm";
+
+          if (supportedLangs.includes(baseCode)) {
+            return baseCode;
+          }
+        }
+
+        return "fr";
+      }
+
+      function updateAutoOptionLabel(detectedCode) {
+        const autoOpt = document.getElementById("autoLangOption");
+        if (autoOpt) {
+          autoOpt.textContent = "Auto (" + detectedCode.toUpperCase() + ")";
+        }
+      }
+
+      function applyLanguage(lang) {
+        if (!translations[lang]) lang = "fr";
+        currentLang = lang;
+
+        const dict = translations[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+        // Traduction de tous les éléments textuels
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        // Traduction des attributs title
+        document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n-title");
+          if (dict[key]) {
+            el.setAttribute("title", dict[key]);
+          }
+        });
+      }
+
+      function syncLanguageState() {
+        const detected = detectDeviceLanguage();
+        updateAutoOptionLabel(detected);
+
+        let savedPref = "auto";
+        try {
+          savedPref = localStorage.getItem(PREF_LANG_KEY) || "auto";
+        } catch (e) {
+          savedPref = "auto";
+        }
+
+        const selectEl = document.getElementById("languageSelect");
+        if (selectEl) {
+          selectEl.value = savedPref;
+        }
+
+        const langToApply = savedPref === "auto" ? detected : savedPref;
+        applyLanguage(langToApply);
+      }
+
+      /* ----------------------------------------------------------------------
+         3. FILTRAGE DES PROJETS
+         ---------------------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const projectCards = document.querySelectorAll(".project-card");
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterBtns.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+
+          const filter = btn.getAttribute("data-filter");
+          projectCards.forEach(function (card) {
+            const status = card.getAttribute("data-status");
+            if (filter === "all" || status === filter) {
+              card.classList.remove("hidden-card");
+            } else {
+              card.classList.add("hidden-card");
+            }
+          });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. COPIE EN UN CLIC & NOTIFICATION TOAST
+         ---------------------------------------------------------------------- */
+      const toastEl = document.getElementById("toast");
+      const toastTextEl = document.getElementById("toastText");
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastTextEl.textContent = message;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2600);
+      }
+
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const textToCopy = btn.getAttribute("data-copy");
+          if (!textToCopy) return;
+
+          const tempInput = document.createElement("textarea");
+          tempInput.value = textToCopy;
+          tempInput.style.position = "fixed";
+          tempInput.style.opacity = "0";
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand("copy");
+            showToast(translations[currentLang].toastCopied + " " + textToCopy);
+          } catch (err) {
+            showToast(textToCopy);
+          }
+          document.body.removeChild(tempInput);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         6. INITIALISATION & ÉCOUTE DES CHANGEMENTS DE LANGUE DE L'APPAREIL
+         ---------------------------------------------------------------------- */
+      const languageSelect = document.getElementById("languageSelect");
+      languageSelect.addEventListener("change", function (e) {
+        const chosen = e.target.value;
+        try {
+          localStorage.setItem(PREF_LANG_KEY, chosen);
+        } catch (err) {}
+
+        if (chosen === "auto") {
+          applyLanguage(detectDeviceLanguage());
+        } else {
+          applyLanguage(chosen);
+        }
+      });
+
+      // Réaction automatique si l'utilisateur change la langue dans les réglages de son téléphone
+      window.addEventListener("languagechange", function () {
+        syncLanguageState();
+      });
+
+      syncLanguageState();
+    })();
+  </script>
+</body>
+</html>
